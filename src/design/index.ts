@@ -1,6 +1,7 @@
 /** Public API of the design system. Tools import from "@/design" only. */
 export { Button, IconButton, type ButtonVariant } from "./components/Button";
-export { Field, Input, PaneLabel, Select, TextArea } from "./components/Field";
+export { Field, Input, PaneLabel, TextArea } from "./components/Field";
+export { Select, type SelectProps } from "./components/Select";
 export { Card, Chip, CodeBlock, ErrorNote, Kbd, Tag, Tile, type Tone } from "./components/Surface";
 export { Segmented, Slider, Switch } from "./components/Controls";
 export { ColorInput } from "./components/ColorInput";

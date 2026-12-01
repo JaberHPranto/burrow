@@ -145,8 +145,10 @@ Use `src/tools/json-formatter/` as the reference implementation.
 - **Window chrome:** the OS window is transparent; the app is a rounded card with a shadow inside a 14px gutter
   (`html[data-window="floating"]`, `--window-gutter` = `WINDOW_GUTTER` in `core/platform/window.ts`). Sizes passed to
   `useWindowSize` are content sizes; the gutter is added for you. Fullscreen capture and browser dev use `"flat"`.
-- **Native `<select>`:** WebKitGTK paints selects with the GTK theme, so `Select` uses `appearance: none` and its own
-  chevron, and each theme sets `color-scheme`. Don't style raw `<select>` elements; use `Select` from `@/design`.
+- **No native `<select>`:** WebKitGTK opens a native select's list as a separate GTK popup window, which steals focus and
+  makes the launcher hide itself (release builds only). `Select` from `@/design` is drawn in the app instead (button +
+  portalled listbox, keyboard and typeahead like a native select) and takes the same `<option>` children, `value` and
+  `onChange(e.target.value)`. Never use a raw `<select>`, and don't open other popup windows from a tool.
 
 ## Screenshot editor internals
 
