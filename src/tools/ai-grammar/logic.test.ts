@@ -7,11 +7,13 @@ describe("grammar preset", () => {
     expect(p.user).toContain("<text>\ni has a apple\n</text>");
     expect(p.system).toContain("Change only what is wrong");
     expect(p.system).toContain("Never translate");
+    expect(p.system).toContain("missing or wrong articles");
+    expect(p.system).toContain("Informal chat stays informal");
     expect(p.system).toContain("Return only the corrected text");
   });
 
   it("polishes when asked", () => {
-    expect(preset.build("x", { mode: "polish" }).system).toContain("smooth awkward");
+    expect(preset.build("x", { mode: "polish" }).system).toContain("Also rewrite sentences");
   });
 
   it("returns plain text you can paste back", () => {

@@ -13,19 +13,20 @@ describe("message preset", () => {
       language: "en",
     });
     const { system } = messagePrompt("deploy moved to friday", defaults);
-    expect(system).toContain("Slack channel");
-    expect(system).toContain("warm and friendly");
-    expect(system).toContain("one to three sentences");
-    expect(system).toContain("Don't use emoji");
-    expect(system).toContain("Write in English");
+    expect(system).toContain("Channel: Slack");
+    expect(system).toContain("warm and approachable");
+    expect(system).toContain("two to four sentences");
+    expect(system).toContain("Include every point from the notes");
+    expect(system).toContain("No emoji");
+    expect(system).toContain("Language: English");
   });
 
   it("adapts to WhatsApp, DMs and the chosen language", () => {
     expect(messagePrompt("x", { ...defaults, where: "whatsapp" }).system).toContain(
-      "WhatsApp team group",
+      "a WhatsApp team group",
     );
     expect(messagePrompt("x", { ...defaults, where: "dm" }).system).toContain(
-      "direct message to one person",
+      "a direct message to one person",
     );
     expect(messagePrompt("x", { ...defaults, language: "banglish" }).system).toContain(
       "Bangla typed in English letters",
@@ -35,9 +36,10 @@ describe("message preset", () => {
 
   it("keeps it human and faithful to the notes", () => {
     const { system, user } = messagePrompt("ask @rafi to check logs", defaults);
-    expect(system).toContain("no em dashes");
-    expect(system).toContain("don't invent facts");
-    expect(system).toContain("Reply with the message only");
+    expect(system).toContain("em dashes");
+    expect(system).toContain("Never invent reasons, promises, deadlines");
+    expect(system).toContain("answer it directly");
+    expect(system).toContain("Output the message only");
     expect(user).toContain("<text>\nask @rafi to check logs\n</text>");
   });
 
@@ -48,8 +50,14 @@ describe("message preset", () => {
       length: "?",
       language: "?",
     });
-    expect(system).toContain("Slack channel");
-    expect(system).toContain("Write in English");
+    expect(system).toContain("Channel: Slack");
+    expect(system).toContain("Language: English");
+  });
+
+  it("offers a fuller length", () => {
+    expect(messagePrompt("x", { ...defaults, length: "longer" }).system).toContain(
+      "four to seven sentences",
+    );
   });
 
   it("starts from your notes, not the clipboard", () => {
