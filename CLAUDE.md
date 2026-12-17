@@ -134,6 +134,8 @@ Use `src/tools/json-formatter/` as the reference implementation.
   Ollama `/v1`, custom) and Anthropic `/v1/messages`. The webview picks provider/model/prompt, never the URL beyond the
   validated base. Don't send `max_tokens`/`temperature` to OpenAI-style APIs unless asked (newer models reject them).
   The browser mock (`mockAiStream`) streams a canned reply; include `MOCK_ERROR` in the input to see the error path.
+- **Start on login:** `autostart.rs` turns it on once for installed builds (marker file in app data) and, while it's
+  on, rewrites the autostart entry on every start so it points at the current binary. Dev builds never touch it.
 - **Launcher window:** frameless, skip taskbar, hides on blur in release builds only. Drag regions use `data-tauri-drag-region`.
 - **Window modes:** `settings.windowMode` = launcher (hide on blur) | pinned (stay open, on top) | normal (regular window,
   in Alt+Tab). `set_window_mode` → `window::apply_mode`. Wayland ignores an app's always-on-top, so pinning goes through

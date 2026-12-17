@@ -53,7 +53,9 @@ Open **Burrow** from your app grid (or run `burrow`), then set your hotkeys in *
 Built for Ubuntu 22.04+ with GNOME. Some tools need small extra packages; the app tells you which,
 and the [dependency list](#to-run-per-feature) has copy-ready commands.
 
-To update, download the newer `.deb` and run the same command; your settings and notes are kept.
+Burrow starts in the tray every time you log in (turn it off in **Settings → General → Start on login**).
+
+To update, quit Burrow from the tray, then download the newer `.deb` and run the same command; your settings and notes are kept.
 
 ---
 

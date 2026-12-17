@@ -10,6 +10,7 @@ mod cli;
 mod clipboard_bridge;
 mod commands;
 mod error;
+mod autostart;
 mod shell_helper;
 mod tray;
 mod window;
@@ -65,6 +66,7 @@ pub fn run() {
             tray::create(app.handle())?;
             clipboard_bridge::start(app.handle());
             window::install_blur_to_hide(app.handle());
+            autostart::refresh(app.handle());
 
             match cli::parse(&std::env::args().collect::<Vec<_>>()) {
                 Action::Background => {}
