@@ -206,6 +206,27 @@ pub async fn set_hotkey(id: String, binding: Option<String>) -> Result<()> {
     .map_err(|e| Error::Message(e.to_string()))?
 }
 
+/// Point every Burrow shortcut that's set at this binary. A shortcut saved by a
+/// dev build (`target/debug/burrow`) would otherwise keep starting that build,
+/// which shows "Could not connect to localhost" without its dev server.
+/// Installed builds call this on startup; it never adds or removes shortcuts.
+pub fn refresh_commands() {
+    let Ok(list) = gsettings(&["get", SCHEMA, "custom-keybindings"]) else { return };
+    let registered = parse_list(&list);
+    for action in ACTIONS {
+        let path = path_for(action.id);
+        if !registered.contains(&path) {
+            continue;
+        }
+        let Ok(command) = command_for(action) else { return };
+        let key = format!("{KEY_SCHEMA}:{path}");
+        let current = gsettings(&["get", &key, "command"]).map(|c| unquote(&c)).unwrap_or_default();
+        if current != command {
+            let _ = gsettings(&["set", &key, "command", &command]);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

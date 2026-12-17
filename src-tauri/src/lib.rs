@@ -20,6 +20,9 @@ use tauri::Manager;
 use crate::cli::Action;
 
 pub fn run() {
+    if autostart::is_stray_dev_start() {
+        return;
+    }
     tauri::Builder::default()
         // Must be registered first: a second `burrow ...` invocation forwards its args here
         // and exits, which is how desktop-wide hotkeys reach the running instance.
@@ -29,8 +32,11 @@ pub fn run() {
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_dialog::init())
-        // Start on login (Settings → General). No args → starts quietly in the tray.
-        .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, None))
+        // Start on login (Settings → General): `burrow --autostart`, quietly in the tray.
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            Some(vec![autostart::ARG]),
+        ))
         .manage(window::PendingTool::default())
         .manage(window::BlurGuard::default())
         .manage(window::WindowModeState::default())

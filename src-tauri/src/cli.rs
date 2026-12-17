@@ -55,6 +55,7 @@ mod tests {
     #[test]
     fn parses_actions() {
         assert_eq!(parse(&argv(&[])), Action::Background);
+        assert_eq!(parse(&argv(&["--autostart"])), Action::Background);
         assert_eq!(parse(&argv(&["--toggle"])), Action::Toggle);
         assert_eq!(parse(&argv(&["--tool", "json-formatter"])), open("json-formatter", false));
         assert_eq!(parse(&argv(&["--tool=port-inspector"])), open("port-inspector", false));

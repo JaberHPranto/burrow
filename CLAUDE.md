@@ -135,7 +135,9 @@ Use `src/tools/json-formatter/` as the reference implementation.
   validated base. Don't send `max_tokens`/`temperature` to OpenAI-style APIs unless asked (newer models reject them).
   The browser mock (`mockAiStream`) streams a canned reply; include `MOCK_ERROR` in the input to see the error path.
 - **Start on login:** `autostart.rs` turns it on once for installed builds (marker file in app data) and, while it's
-  on, rewrites the autostart entry on every start so it points at the current binary. Dev builds never touch it.
+  on, rewrites the autostart entry (`burrow --autostart`) and any Burrow shortcuts on every start so they point at the
+  current binary. A dev build started with `--autostart` exits at once (it has no dev server, so it would only show
+  "Could not connect to localhost" in the transparent window).
 - **Launcher window:** frameless, skip taskbar, hides on blur in release builds only. Drag regions use `data-tauri-drag-region`.
 - **Window modes:** `settings.windowMode` = launcher (hide on blur) | pinned (stay open, on top) | normal (regular window,
   in Alt+Tab). `set_window_mode` → `window::apply_mode`. Wayland ignores an app's always-on-top, so pinning goes through

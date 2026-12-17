@@ -7,9 +7,18 @@
 //! - the first time, turn it on (a launcher with clipboard history should be
 //!   running after login); the user can turn it off in Settings;
 //! - after that, if it's on, rewrite the entry with this binary's path.
+//!
+//! The entry runs `burrow --autostart`. A dev build started that way (an entry
+//! left over from `npm run app:dev`) quits at once instead of showing "Could
+//! not connect to localhost" with no dev server running; see `lib.rs`.
+//! Shortcuts saved by a dev build are repointed the same way
+//! (`hotkeys::refresh_commands`).
 
 use tauri::{AppHandle, Manager};
 use tauri_plugin_autostart::ManagerExt;
+
+/// The argument the login entry starts Burrow with.
+pub const ARG: &str = "--autostart";
 
 /// Marks that the first-run default was applied, so turning it off sticks.
 const MARKER: &str = "autostart-default-applied";
@@ -27,4 +36,11 @@ pub fn refresh(app: &AppHandle) {
     } else if launcher.is_enabled().unwrap_or(false) {
         let _ = launcher.enable();
     }
+    // gsettings is a subprocess per call: keep it off the startup path.
+    std::thread::spawn(crate::commands::hotkeys::refresh_commands);
+}
+
+/// A dev build started by the login entry: it has no dev server to load.
+pub fn is_stray_dev_start() -> bool {
+    cfg!(debug_assertions) && std::env::args().any(|a| a == ARG)
 }
