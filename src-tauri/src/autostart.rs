@@ -20,6 +20,9 @@ use tauri_plugin_autostart::ManagerExt;
 /// The argument the login entry starts Burrow with.
 pub const ARG: &str = "--autostart";
 
+/// Name of the login entry (`~/.config/autostart/Burrow.desktop`).
+pub const ENTRY_NAME: &str = "Burrow";
+
 /// Marks that the first-run default was applied, so turning it off sticks.
 const MARKER: &str = "autostart-default-applied";
 
@@ -43,4 +46,21 @@ pub fn refresh(app: &AppHandle) {
 /// A dev build started by the login entry: it has no dev server to load.
 pub fn is_stray_dev_start() -> bool {
     cfg!(debug_assertions) && std::env::args().any(|a| a == ARG)
+}
+
+#[cfg(test)]
+mod tests {
+    /// Ubuntu universe ships an unrelated `burrow` (Kafka lag checker, 1.2.1). If our
+    /// .deb is also called `burrow`, unattended-upgrades "upgrades" it to theirs and
+    /// /usr/bin/burrow disappears after the next boot. The bundler names the package
+    /// after productName (kebab-case), so keep that unique and the binary `burrow`.
+    #[test]
+    fn deb_package_name_does_not_clash_with_ubuntu_burrow() {
+        let conf: serde_json::Value =
+            serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let product = conf["productName"].as_str().unwrap();
+        let package = product.to_lowercase().replace(' ', "-");
+        assert_ne!(package, "burrow");
+        assert_eq!(conf["mainBinaryName"], "burrow");
+    }
 }

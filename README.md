@@ -46,7 +46,7 @@ that leaves it is what you send to the AI provider you chose, directly from Burr
 Download the latest **`.deb`** from the [Releases page](https://github.com/JaberHPranto/burrow/releases/latest), then:
 
 ```bash
-sudo apt install ./Burrow_*_amd64.deb
+sudo apt install ./Burrow*_amd64.deb
 ```
 
 Open **Burrow** from your app grid (or run `burrow`), then set your hotkeys in **Settings → Hotkeys**.
@@ -236,7 +236,7 @@ The platform layer swaps native calls for mock data, which is handy for styling 
 
 ```bash
 npm run app:build      # → src-tauri/target/release/bundle/deb/
-sudo apt install ./src-tauri/target/release/bundle/deb/Burrow_*.deb
+sudo apt install ./src-tauri/target/release/bundle/deb/Burrow*.deb
 ```
 
 ### Hotkeys

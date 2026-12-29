@@ -33,10 +33,13 @@ pub fn run() {
         .plugin(tauri_plugin_store::Builder::default().build())
         .plugin(tauri_plugin_dialog::init())
         // Start on login (Settings → General): `burrow --autostart`, quietly in the tray.
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            Some(vec![autostart::ARG]),
-        ))
+        // The entry name is pinned so it stays `Burrow.desktop` whatever productName is.
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                .app_name(autostart::ENTRY_NAME)
+                .arg(autostart::ARG)
+                .build(),
+        )
         .manage(window::PendingTool::default())
         .manage(window::BlurGuard::default())
         .manage(window::WindowModeState::default())

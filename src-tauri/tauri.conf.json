@@ -1,7 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Burrow",
-  "version": "0.1.3",
+  "productName": "Burrow Launcher",
+  "mainBinaryName": "burrow",
+  "version": "0.1.4",
   "identifier": "dev.burrow.app",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -40,7 +41,9 @@
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
     "linux": {
       "deb": {
-        "depends": ["libayatana-appindicator3-1"]
+        "depends": ["libayatana-appindicator3-1"],
+        "conflicts": ["burrow (<< 1.0)"],
+        "replaces": ["burrow (<< 1.0)"]
       }
     }
   }

@@ -50,6 +50,11 @@ Bump `version` in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Car
 and `package.json` disagree), then `git tag vX.Y.Z && git push origin vX.Y.Z`. Only the `.deb` is built; AppImage was dropped
 because linuxdeploy fails on some setups.
 
+The Debian package is `burrow-launcher` (from `productName` "Burrow Launcher"); the binary stays `/usr/bin/burrow`
+(`mainBinaryName`). Never let the package be called `burrow`: Ubuntu universe has an unrelated `burrow` 1.2.1 (Kafka),
+and unattended-upgrades would "upgrade" ours to it and delete `/usr/bin/burrow`. `Conflicts/Replaces: burrow (<< 1.0)`
+removes our old 0.1.x package on install. A test in `autostart.rs` guards this.
+
 ## Adding a tool (checklist)
 
 1. Create `src/tools/<id>/` (kebab-case id, never renamed later; it's used in CLI args and storage keys):
